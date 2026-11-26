@@ -18,9 +18,10 @@ ENTRY = (
     "the task instead of finishing it."
 )
 
-OUTPUT_PATH = os.path.join(
-    os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.txt"
-)
+# An empty MAKEFUN_OUTPUT_DIR would make makedirs fail on "", so
+# fall back to /output whenever it is unset or empty.
+OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 
 
 def main() -> None:
